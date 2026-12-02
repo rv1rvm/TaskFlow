@@ -1,40 +1,96 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="TaskFlow is a transparent, open-source Windows system monitoring project.">
   <title>TaskFlow — Understand your system</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .preview {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      --rotate-x: 0deg;
+      --rotate-y: 0deg;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .preview .mock-app {
+      transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+      transform-style: preserve-3d;
+      transition: transform 180ms ease-out;
+      will-change: transform;
+      position: relative;
+    }
+
+    .preview .mock-app::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle at var(--mouse-x) var(--mouse-y),
+        rgba(180, 150, 255, 0.13),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .preview:hover .mock-app::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preview .mock-app {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html"><span class="brand-mark">T</span><span>TaskFlow</span><span class="oss">OPEN SOURCE</span></a>
   <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   <nav class="nav"><a class="active" href="#overview">Overview</a><a href="#features">Features</a><a href="download.html">Download</a><a href="security.html">Security</a><a href="docs.html">Docs</a></nav>
-  <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <a class="github-link" href="https://github.com/rv1rvm/TaskFlow" target="_blank" rel="noreferrer">GitHub ↗</a>
 </header>
+
 <main>
 <section class="hero wrap" id="overview">
   <div class="hero-copy">
     <div class="eyebrow"><span class="pulse"></span> BUILT IN THE OPEN · WINDOWS</div>
     <h1>Your system.<br><span>Clearly understood.</span></h1>
     <p class="lead">A modern, open-source system monitor for Windows. See what's happening inside your PC without the clutter.</p>
-    <div class="actions"><a class="button primary" href="download.html">Explore downloads <span>→</span></a><a class="button secondary" href="https://github.com/" target="_blank" rel="noreferrer">View source code ↗</a></div>
+    <div class="actions"><a class="button primary" href="download.html">Explore downloads <span>→</span></a><a class="button secondary" href="https://github.com/rv1rvm/TaskFlow" target="_blank" rel="noreferrer">View source code ↗</a></div>
     <div class="trust-line"><span>◇</span> Free & open source <span>·</span> No account required <span>·</span> Transparent development</div>
   </div>
-  <div class="preview">
+
+  <div class="preview" id="dashboard-preview">
     <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>TaskFlow / Overview</span><span class="window-state">● LIVE PREVIEW</span></div>
     <div class="mock-app">
       <aside class="mock-side"><b><span class="brand-mark small">T</span> TaskFlow</b><small>MONITOR</small><div class="selected">▦ &nbsp; Overview</div><div>▤ &nbsp; Processes</div><div>◫ &nbsp; Performance</div><div>⚙ &nbsp; Settings</div><small>MORE</small><div>ⓘ &nbsp; About</div></aside>
-      <div class="mock-main"><div class="mock-heading"><div><b>Overview</b><small>System activity at a glance</small></div><span class="status">● All systems normal</span></div>
-        <div class="metric-grid"><div class="metric"><small>CPU</small><b>24<span>%</span></b><div class="spark blue"></div><small>Processor usage</small></div><div class="metric"><small>MEMORY</small><b>61<span>%</span></b><div class="spark purple"></div><small>RAM utilization</small></div><div class="metric"><small>GPU</small><b>18<span>%</span></b><div class="spark green"></div><small>Graphics usage</small></div></div>
-        <div class="chart-card"><div><b>Performance history</b><small>Illustrative preview · not live system data</small></div><svg viewBox="0 0 520 120" preserveAspectRatio="none" aria-label="Illustrative performance graph"><path class="chart-fill" d="M0 91 C30 88 42 40 75 62 S120 92 150 56 S194 72 220 44 S270 77 300 53 S350 18 380 46 S430 69 455 34 S490 49 520 20 V120 H0Z"/><path class="chart-line" d="M0 91 C30 88 42 40 75 62 S120 92 150 56 S194 72 220 44 S270 77 300 53 S350 18 380 46 S430 69 455 34 S490 49 520 20"/></svg></div>
+      <div class="mock-main">
+        <div class="mock-heading"><div><b>Overview</b><small>System activity at a glance</small></div><span class="status">● All systems normal</span></div>
+        <div class="metric-grid">
+          <div class="metric"><small>CPU</small><b>24<span>%</span></b><div class="spark blue"></div><small>Processor usage</small></div>
+          <div class="metric"><small>MEMORY</small><b>61<span>%</span></b><div class="spark purple"></div><small>RAM utilization</small></div>
+          <div class="metric"><small>GPU</small><b>18<span>%</span></b><div class="spark green"></div><small>Graphics usage</small></div>
+        </div>
+        <div class="chart-card">
+          <div><b>Performance history</b><small>Illustrative preview · not live system data</small></div>
+          <svg viewBox="0 0 520 120" preserveAspectRatio="none" aria-label="Illustrative performance graph"><path class="chart-fill" d="M0 91 C30 88 42 40 75 62 S120 92 150 56 S194 72 220 44 S270 77 300 53 S350 18 380 46 S430 69 455 34 S490 49 520 20 V120 H0Z"/><path class="chart-line" d="M0 91 C30 88 42 40 75 62 S120 92 150 56 S194 72 220 44 S270 77 300 53 S350 18 380 46 S430 69 455 34 S490 49 520 20"/></svg>
+        </div>
       </div>
     </div>
     <div class="preview-note">PRODUCT UI PREVIEW · VALUES ARE DEMONSTRATION DATA</div>
   </div>
 </section>
+
 <section class="section wrap" id="features">
   <div class="section-heading"><div class="eyebrow">WHAT WE'RE BUILDING</div><h2>Useful details. No unnecessary noise.</h2><p>TaskFlow aims to make everyday system information easier to understand.</p></div>
   <div class="feature-grid">
@@ -46,8 +102,39 @@
     <article class="feature"><span class="feature-icon">⚙</span><h3>Made for Windows</h3><p>A focused desktop utility designed around the Windows experience.</p></article>
   </div>
 </section>
-<section class="cta wrap"><div><div class="eyebrow">FOLLOW THE PROJECT</div><h2>Built in the open.<br>Improved together.</h2><p>TaskFlow is a work in progress. Follow development and help shape what comes next.</p></div><div class="cta-actions"><a class="button primary" href="download.html">Download options →</a><a class="text-link" href="docs.html">Read the project docs ↗</a></div></section>
+
+<section class="cta wrap">
+  <div><div class="eyebrow">FOLLOW THE PROJECT</div><h2>Built in the open.<br>Improved together.</h2><p>TaskFlow is a work in progress. Follow development and help shape what comes next.</p></div>
+  <div class="cta-actions"><a class="button primary" href="download.html">Download options →</a><a class="text-link" href="docs.html">Read the project docs ↗</a></div>
+</section>
 </main>
+
 <footer class="footer wrap"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>TaskFlow</span></a><span>Open source project · Not affiliated with Microsoft</span><span>© 2026 TaskFlow</span></footer>
+
 <script src="script.js"></script>
-</body></html>
+<script>
+  const preview = document.querySelector("#dashboard-preview");
+
+  if (preview && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    preview.addEventListener("mousemove", (event) => {
+      const rect = preview.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+
+      preview.style.setProperty("--rotate-y", `${(x - 0.5) * 12}deg`);
+      preview.style.setProperty("--rotate-x", `${(0.5 - y) * 10}deg`);
+      preview.style.setProperty("--mouse-x", `${x * 100}%`);
+      preview.style.setProperty("--mouse-y", `${y * 100}%`);
+    });
+
+    preview.addEventListener("mouseleave", () => {
+      preview.style.setProperty("--rotate-x", "0deg");
+      preview.style.setProperty("--rotate-y", "0deg");
+      preview.style.setProperty("--mouse-x", "50%");
+      preview.style.setProperty("--mouse-y", "50%");
+    });
+  }
+</script>
+</body>
+</html>
+

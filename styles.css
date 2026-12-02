@@ -8,3 +8,7 @@
   height: 38px;
   object-fit: contain;
 }
+.brand-logo.small {
+  width: 20px;
+  height: 20px;
+}
